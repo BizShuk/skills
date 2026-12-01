@@ -6,10 +6,16 @@ import (
 	"os"
 	"time"
 
+	"github.com/charmbracelet/lipgloss"
+
 	"github.com/bizshuk/skills/svc/agent"
 	"github.com/bizshuk/skills/svc/discover"
 	"github.com/bizshuk/skills/svc/fetch"
 )
+
+// dimSkillStyle is the dim grey used for a skill name listed under an
+// update summary. Color 240 matches the secondary text elsewhere in the CLI.
+var dimSkillStyle = lipgloss.NewStyle().Faint(true).Foreground(lipgloss.Color("240"))
 
 // Run loads the installs file and re-installs every tracked entry by
 // re-discovering skills from the original source and applying them to the
@@ -54,6 +60,9 @@ func Run(args []string) error {
 			fmt.Printf("[OK] updated skills for %s\n", e.ProjectPath)
 		} else {
 			fmt.Printf("[OK] updated global skills from %s\n", e.Source)
+		}
+		for _, name := range e.Skills {
+			fmt.Printf("  %s\n", dimSkillStyle.Render(name))
 		}
 		keep = append(keep, e)
 	}

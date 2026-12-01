@@ -1,10 +1,16 @@
 package update
 
 import (
+	"bytes"
+	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -78,4 +84,46 @@ func TestRun_LeavesUntrackedProjectSkills(t *testing.T) {
 
 	assert.True(t, installed(project, "own"))
 	assert.True(t, installed(project, "a"))
+}
+
+// TestRun_PrintsUpdatedSkillNamesIndentedDimGrey: each skill refreshed by an
+// entry is listed on its own indented line under the [OK] summary, in dim grey.
+func TestRun_PrintsUpdatedSkillNamesIndentedDimGrey(t *testing.T) {
+	lipgloss.SetColorProfile(termenv.ANSI256)
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	project := t.TempDir()
+	src := mkSource(t, "also", "keep")
+	require.NoError(t, Save(&InstallsFile{Version: 1, Entries: []Entry{
+		projectEntry(src, project, "also", "keep"),
+	}}))
+
+	out := captureStdout(t, func() {
+		require.NoError(t, Run(nil))
+	})
+
+	ok := fmt.Sprintf("[OK] updated skills for %s\n", project)
+	idx := strings.Index(out, ok)
+	require.NotEqual(t, -1, idx, "missing OK summary in %q", out)
+	rest := out[idx+len(ok):]
+	want := "  \x1b[2;38;5;240malso\x1b[0m\n  \x1b[2;38;5;240mkeep\x1b[0m\n"
+	assert.True(t, strings.HasPrefix(rest, want), "skill names should follow the OK line indented in dim grey, got %q", rest)
+}
+
+func captureStdout(t *testing.T, fn func()) string {
+	t.Helper()
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	orig := os.Stdout
+	os.Stdout = w
+	var buf bytes.Buffer
+	done := make(chan struct{})
+	go func() {
+		_, _ = io.Copy(&buf, r)
+		close(done)
+	}()
+	fn()
+	require.NoError(t, w.Close())
+	os.Stdout = orig
+	<-done
+	return buf.String()
 }
