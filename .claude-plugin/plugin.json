@@ -1,0 +1,14 @@
+{
+  "name": "skills",
+  "version": "1.0.0",
+  "description": "Go CLI to install/remove agent skills and subagents across Claude Code, Codex, Antigravity, Grok and more, and list agent sessions.",
+  "author": {
+    "name": "Shuk Liu",
+    "email": "shuk.liu@gmail.com",
+    "url": "https://github.com/bizshuk"
+  },
+  "homepage": "https://github.com/bizshuk/skills",
+  "repository": "https://github.com/bizshuk/skills",
+  "license": "MIT",
+  "keywords": ["skills","agent","installer","cli"]
+}
