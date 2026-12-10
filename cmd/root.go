@@ -17,7 +17,6 @@ func newRootCmd() *cobra.Command {
 	root.AddCommand(updateCmd())
 	root.AddCommand(removeCmd())
 	root.AddCommand(statsCmd())
-	root.AddCommand(tokenCmd())
 	root.AddCommand(sessionCmd())
 	return root
 }

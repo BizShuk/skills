@@ -42,7 +42,7 @@
   `svc/stat` 的 `sources.*` viper key 僅作`覆寫`，不是來源。
 - `重試語意 (retry)`：`github.com/bizshuk/gosdk/http`（慣例別名 `gohttp`）的
   `Retry` / `Retryable` / `IsRetryable` / `IsRetryableStatus` / `RetryPolicy`。
-  `svc/fetch`、`svc/token` 共用同一份 5 次指數退避政策與同一套
+  `svc/fetch` 使用同一份 5 次指數退避政策與同一套
   429／5xx 判定，各 package 不得自行實作重試迴圈或自行列舉可重試狀態碼。
 - `應用資料目錄`：`utils.AppDataDir("skills")`（`~/.config/skills/data`）。
   `svc/update` 的 `installs.json` 與 `svc/stat` 的統計快取都落在此。
