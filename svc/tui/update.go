@@ -62,6 +62,20 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyEnter:
 		switch m.phase {
 		case phaseSkills:
+			// Nothing checked: take the highlighted row as the choice, so
+			// Enter on a lone skill installs it instead of failing after
+			// the agent and level phases.
+			if !m.anyChecked() && m.cursor < len(m.rows) {
+				r := m.rows[m.cursor]
+				switch {
+				case r.isHeader:
+					m.toggleSubtree(r.node)
+				case r.skill != nil:
+					m.checked[r.skill.Path] = true
+				case r.subagent != nil:
+					m.checkedSubagent[r.subagent.Path] = true
+				}
+			}
 			// Advance to agent selection.
 			m.phase = phaseAgents
 			m.agentCursor = 0
@@ -245,4 +259,19 @@ func (m *Model) ensureAgentCursorVisible() {
 	if m.agentOffset < 0 {
 		m.agentOffset = 0
 	}
+}
+
+// anyChecked reports whether at least one skill or subagent is checked.
+func (m Model) anyChecked() bool {
+	for _, ok := range m.checked {
+		if ok {
+			return true
+		}
+	}
+	for _, ok := range m.checkedSubagent {
+		if ok {
+			return true
+		}
+	}
+	return false
 }

@@ -1365,3 +1365,11 @@ func TestRemoteMarketplaceWithManyChildren_AllHiddenByDefault(t *testing.T) {
 	assert.NotContains(t, viewExp, "python-pro",
 		"child plugins stay folded — subagents hidden until the user drills into a child")
 }
+
+func TestEnterWithNothingCheckedSelectsHighlighted(t *testing.T) {
+	m := NewModel(sampleCatalog(), nil)
+	out, _ := m.Update(tea.KeyMsg{Type: tea.KeyEnter})
+	fm := out.(Model)
+	assert.Equal(t, phaseAgents, fm.phase)
+	assert.NotEmpty(t, fm.Selection().SkillPaths, "Enter with no selection checks the highlighted row")
+}
