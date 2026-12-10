@@ -33,19 +33,20 @@ const (
 // where, and with which settings, so "skills update" can reproduce the
 // exact same operation later.
 type Entry struct {
-	Source      string    `json:"source"`      // original "skills add [path]" argument
-	ProjectPath string    `json:"projectPath"` // absolute CWD at install time; "" for global
-	Agents      []string  `json:"agents"`      // agent type names
-	Scope       Scope     `json:"scope"`       // "project" or "global"
-	Depth       int       `json:"depth"`       // --depth value used
-	Skills      []string  `json:"skills"`      // installed skill directory names
-	Subagents   []string  `json:"subagents"`   // installed subagent file names
-	UpdatedAt   time.Time `json:"updatedAt"`   // last install or update time
+	Source      string    `json:"source"`         // original "skills add [path]" argument
+	Path        string    `json:"path,omitempty"` // --path: skills directory inside the source
+	ProjectPath string    `json:"projectPath"`    // absolute CWD at install time; "" for global
+	Agents      []string  `json:"agents"`         // agent type names
+	Scope       Scope     `json:"scope"`          // "project" or "global"
+	Depth       int       `json:"depth"`          // --depth value used
+	Skills      []string  `json:"skills"`         // installed skill directory names
+	Subagents   []string  `json:"subagents"`      // installed subagent file names
+	UpdatedAt   time.Time `json:"updatedAt"`      // last install or update time
 }
 
-// Key returns the composite unique key for this entry: (scope, source, projectPath).
+// Key returns the composite unique key for this entry: (scope, source, path, projectPath).
 func (e Entry) Key() string {
-	return fmt.Sprintf("%s|%s|%s", e.Scope, e.Source, e.ProjectPath)
+	return fmt.Sprintf("%s|%s|%s|%s", e.Scope, e.Source, e.Path, e.ProjectPath)
 }
 
 // InstallsFile is the top-level JSON document persisted to disk.

@@ -69,6 +69,17 @@ func Scan(base string) (model.Parsed, error) {
 		lp := model.LocalPlugin{Name: baseName(absBase), Base: absBase}
 		scanSkills(absBase, &lp, nil)
 		out.Locals = append(out.Locals, lp)
+		return out, nil
+	}
+
+	// base IS a skills collection (<base>/<name>/SKILL.md), as `add --path
+	// <dir>/skills` materializes to: scan its direct children.
+	if len(out.Locals) == 0 && !hasAnyManifest(absBase) && !isInsideAgentDir(absBase) {
+		lp := model.LocalPlugin{Name: baseName(absBase), Base: absBase}
+		scanSkills(absBase, &lp, []string{"./"})
+		if len(lp.Skills) > 0 {
+			out.Locals = append(out.Locals, lp)
+		}
 	}
 
 	return out, nil

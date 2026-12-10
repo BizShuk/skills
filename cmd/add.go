@@ -19,6 +19,7 @@ func addCmd() *cobra.Command {
 		project bool
 		agents  []string
 		depth   int
+		path    string
 		yes     bool
 	)
 
@@ -40,6 +41,9 @@ func addCmd() *cobra.Command {
 			src, err := fetch.Parse(args[0])
 			if err != nil {
 				return fmt.Errorf("source: %w", err)
+			}
+			if src, err = src.WithPath(path); err != nil {
+				return fmt.Errorf("path: %w", err)
 			}
 
 			cat, err := discover.Walk(ctx, fetch.New(), src, depth)
@@ -105,7 +109,7 @@ func addCmd() *cobra.Command {
 			}
 
 			// Record install metadata for future "skills update".
-			recordInstall(args[0], sel, depth)
+			recordInstall(args[0], path, sel, depth)
 
 			fmt.Fprintf(cmd.OutOrStdout(), "installed %d skill(s), %d subagent(s) into %d agent(s)\n",
 				len(sel.SkillPaths), len(sel.SubagentPaths), len(sel.AgentTypes))
@@ -116,6 +120,7 @@ func addCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&global, "global", true, "install into user-level dirs (default)")
 	cmd.Flags().BoolVar(&project, "project", false, "install into project-level dirs")
 	cmd.Flags().StringSliceVar(&agents, "agent", nil, "override detected target agents")
+	cmd.Flags().StringVar(&path, "path", "", "skills directory inside the source to scan (e.g. plugins/x/skills)")
 	cmd.Flags().IntVar(&depth, "depth", 3, "max recursion depth")
 	cmd.Flags().BoolVar(&yes, "yes", false, "skip TUI, install all detected")
 	cmd.MarkFlagsMutuallyExclusive("global", "project")
@@ -125,7 +130,7 @@ func addCmd() *cobra.Command {
 
 // recordInstall persists the install metadata so "skills update" can
 // reproduce this installation later.
-func recordInstall(source string, sel agent.Selection, depth int) {
+func recordInstall(source, path string, sel agent.Selection, depth int) {
 	f, err := update.Load()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "warning: cannot load installs file: %v\n", err)
@@ -167,6 +172,7 @@ func recordInstall(source string, sel agent.Selection, depth int) {
 
 	update.Upsert(f, update.Entry{
 		Source:      source,
+		Path:        path,
 		ProjectPath: cwd,
 		Agents:      agentNames,
 		Scope:       scope,

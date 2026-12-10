@@ -77,6 +77,25 @@ func sanitizeSubpath(sub string) (string, error) {
 	return sub, nil
 }
 
+// WithPath narrows s to path, a directory relative to the source's current
+// root (after any subpath the target already named). An empty path returns
+// s unchanged; ".." segments are rejected.
+func (s ParsedSource) WithPath(path string) (ParsedSource, error) {
+	path = strings.Trim(strings.ReplaceAll(path, `\`, "/"), "/")
+	if path == "" || path == "." {
+		return s, nil
+	}
+	sub, err := sanitizeSubpath(path)
+	if err != nil {
+		return ParsedSource{}, err
+	}
+	if s.Subpath != "" {
+		sub = strings.TrimSuffix(s.Subpath, "/") + "/" + sub
+	}
+	s.Subpath = sub
+	return s, nil
+}
+
 // IsLocalPath reports whether in carries an explicit filesystem marker: an
 // absolute path, a "./" or "../" prefix, or a bare "." / "..". A bare
 // relative path like "skills/foo" is deliberately NOT local by this test —

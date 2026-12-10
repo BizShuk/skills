@@ -45,6 +45,7 @@ skills add ./local/plugins
 | `--project` | Install into project-level dirs under cwd |
 | `--agent <name>` | Override detection; repeatable |
 | `--depth <n>` | Max recursion depth (default `3`) |
+| `--path <dir>` | Skills directory inside the source to scan (e.g. `plugins/x/skills`), recorded for `skills update` |
 | `--yes` | Skip TUI, install everything detected to default agents |
 
 Rules:

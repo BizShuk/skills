@@ -93,6 +93,9 @@ func updateEntry(e *Entry) (stale, error) {
 	if err != nil {
 		return stale{}, fmt.Errorf("parse source %q: %w", e.Source, err)
 	}
+	if src, err = src.WithPath(e.Path); err != nil {
+		return stale{}, fmt.Errorf("path %q: %w", e.Path, err)
+	}
 
 	// Walk discovers the current skill/subagent tree from the source.
 	cat, err := discover.Walk(ctx, fetch.New(), src, e.Depth)

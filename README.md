@@ -77,6 +77,7 @@ project-scoped path 或外部 metadata index 前不顯示。缺少 metadata sour
 | `--project` | 安裝到 project 層目錄（相對於當前工作目錄） |
 | `--agent` | 覆寫自動偵測，指定一或多個目標 agent（可重複） |
 | `--depth` | 遞迴最大深度（預設 `3`） |
+| `--path` | 只掃描來源內指定目錄 (例如 `plugins/x/skills`), 可指向 repo 子目錄, skills 目錄或單一技能; 會記錄供 `skills update` 使用 |
 | `--yes` | 跳過 TUI，安裝所有偵測到的 skills 到預設 agents |
 
 ## 支援的 Agents

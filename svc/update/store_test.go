@@ -127,14 +127,14 @@ func TestKey_Stable(t *testing.T) {
 		ProjectPath: "/Users/test",
 		Scope:       ScopeProject,
 	}
-	assert.Equal(t, "project|owner/repo|/Users/test", e.Key())
+	assert.Equal(t, "project|owner/repo||/Users/test", e.Key())
 
 	e2 := Entry{
 		Source:      "owner/repo",
 		ProjectPath: "",
 		Scope:       ScopeGlobal,
 	}
-	assert.Equal(t, "global|owner/repo|", e2.Key())
+	assert.Equal(t, "global|owner/repo||", e2.Key())
 }
 
 func TestDropNamesByScope_ProjectDropsOnlyProjectEntries(t *testing.T) {

@@ -40,3 +40,17 @@ func TestParseSubpathTraversalRejected(t *testing.T) {
 	_, err := Parse("owner/repo/../../etc")
 	assert.Error(t, err)
 }
+
+func TestWithPath(t *testing.T) {
+	s := ParsedSource{Type: GitHub, Subpath: "plugins/x"}
+	got, err := s.WithPath("/skills/")
+	if err != nil || got.Subpath != "plugins/x/skills" {
+		t.Fatalf("got %q, %v", got.Subpath, err)
+	}
+	if got, _ := (ParsedSource{}).WithPath(""); got.Subpath != "" {
+		t.Fatalf("empty path changed subpath: %q", got.Subpath)
+	}
+	if _, err := s.WithPath("../etc"); err == nil {
+		t.Fatal("expected .. to be rejected")
+	}
+}

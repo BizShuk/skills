@@ -30,7 +30,7 @@ func TestAddCmdFlags(t *testing.T) {
 func TestRecordInstall_NormalizesLocalRelativeSource(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
-	recordInstall(".", agent.Selection{
+	recordInstall(".", "", agent.Selection{
 		SkillPaths: []string{"/tmp/skills/inf-spec"},
 		AgentTypes: []agent.AgentType{"claude-code"},
 		Global:     true,
@@ -46,7 +46,7 @@ func TestRecordInstall_NormalizesLocalRelativeSource(t *testing.T) {
 func TestRecordInstall_KeepsRemoteSourceVerbatim(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
-	recordInstall("bizshuk/inf", agent.Selection{
+	recordInstall("bizshuk/inf", "", agent.Selection{
 		SkillPaths: []string{"/tmp/skills/inf-spec"},
 		AgentTypes: []agent.AgentType{"claude-code"},
 		Global:     true,
