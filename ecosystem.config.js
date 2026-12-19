@@ -8,6 +8,7 @@ module.exports = {
             namespace: "Local",
             instances: 1,
             cron: "0 19 * * *",
+            config_folder: "skills",
         }
     ],
 };
