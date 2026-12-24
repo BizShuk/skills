@@ -17,7 +17,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	gohttp "github.com/bizshuk/gosdk/http"
+	gohttp "github.com/bizshuk/gosdk/v2/http"
 )
 
 // fetchArchive downloads and extracts archiveURL, retrying transient

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/bizshuk/gosdk/config"
+	"github.com/bizshuk/gosdk/v2/config"
 	"github.com/mitchellh/go-homedir"
 )
 

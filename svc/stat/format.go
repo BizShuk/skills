@@ -6,7 +6,7 @@ import (
 	"math"
 	"sort"
 
-	"github.com/bizshuk/gosdk/tui"
+	"github.com/bizshuk/gosdk/v2/tui"
 )
 
 // FormatReport 將完整統計結果以格式化文字輸出至 w。

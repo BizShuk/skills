@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/bizshuk/gosdk/config"
+	"github.com/bizshuk/gosdk/v2/config"
 	"github.com/bizshuk/skills/cmd"
 )
 
