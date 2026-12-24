@@ -11,7 +11,7 @@
 GOBIN=$HOME/.local/bin go install .
 
 # 或直接在 repo 內產出執行檔
-go build -o bin/skills .
+pnpm run install
 ```
 
 命令樹位於 `cmd/` package，repo 根目錄的 `main.go` 是薄入口；以 `-o`

@@ -6,7 +6,7 @@
 
 ## 常用開發指令 (Development Commands)
 
-- 編譯執行檔：`go build -o bin/skills .`
+- 安裝指令：`pnpm run install`
 - 執行全部單元測試：`go test ./...`
 - 執行特定套件測試：`go test ./svc/agent/... -v`
 - 執行 session 子命令測試：`go test ./svc/session/... -v`
