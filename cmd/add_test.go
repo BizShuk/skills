@@ -5,13 +5,14 @@ import (
 	"testing"
 
 	"github.com/bizshuk/skills/svc/agent"
+	"github.com/bizshuk/skills/svc/fetch"
 	"github.com/bizshuk/skills/svc/update"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestAddCmdFlags(t *testing.T) {
-	t.Setenv("TMPDIR", t.TempDir())
+	isolateFetchTemp(t)
 	cmd := addCmd()
 
 	globalFlag := cmd.Flags().Lookup("global")
@@ -57,4 +58,12 @@ func TestRecordInstall_KeepsRemoteSourceVerbatim(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, f.Entries, 1)
 	assert.Equal(t, "bizshuk/inf", f.Entries[0].Source)
+}
+
+// isolateFetchTemp keeps fetch.Cleanup away from the real temp root.
+func isolateFetchTemp(t *testing.T) {
+	t.Helper()
+	old := fetch.TempRoot
+	fetch.TempRoot = t.TempDir()
+	t.Cleanup(func() { fetch.TempRoot = old })
 }

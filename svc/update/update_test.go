@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/bizshuk/skills/svc/fetch"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
 	"github.com/stretchr/testify/assert"
@@ -50,7 +51,7 @@ func installed(project, skill string) bool {
 // TestRun_UntracksSkillDroppedBySource: a skill the source stops offering is
 // dropped from the entry but its copy stays on disk.
 func TestRun_UntracksSkillDroppedBySource(t *testing.T) {
-	t.Setenv("TMPDIR", t.TempDir())
+	isolateFetchTemp(t)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	project := t.TempDir()
 	src := mkSource(t, "keep", "drop")
@@ -73,7 +74,7 @@ func TestRun_UntracksSkillDroppedBySource(t *testing.T) {
 // TestRun_LeavesUntrackedProjectSkills: skills in the project dir that no
 // entry tracks are never touched by update.
 func TestRun_LeavesUntrackedProjectSkills(t *testing.T) {
-	t.Setenv("TMPDIR", t.TempDir())
+	isolateFetchTemp(t)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	project := t.TempDir()
 	own := filepath.Join(project, ".claude/skills/own")
@@ -91,7 +92,7 @@ func TestRun_LeavesUntrackedProjectSkills(t *testing.T) {
 // TestRun_PrintsUpdatedSkillNamesIndentedDimGrey: each skill refreshed by an
 // entry is listed on its own indented line under the [OK] summary, in dim grey.
 func TestRun_PrintsUpdatedSkillNamesIndentedDimGrey(t *testing.T) {
-	t.Setenv("TMPDIR", t.TempDir())
+	isolateFetchTemp(t)
 	lipgloss.SetColorProfile(termenv.ANSI256)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	project := t.TempDir()
@@ -129,4 +130,12 @@ func captureStdout(t *testing.T, fn func()) string {
 	os.Stdout = orig
 	<-done
 	return buf.String()
+}
+
+// isolateFetchTemp keeps fetch.Cleanup away from the real temp root.
+func isolateFetchTemp(t *testing.T) {
+	t.Helper()
+	old := fetch.TempRoot
+	fetch.TempRoot = t.TempDir()
+	t.Cleanup(func() { fetch.TempRoot = old })
 }
