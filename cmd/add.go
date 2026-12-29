@@ -29,6 +29,11 @@ func addCmd() *cobra.Command {
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := cmd.Context()
+			defer func() {
+				if err := fetch.Cleanup(); err != nil {
+					fmt.Fprintf(os.Stderr, "warning: cannot remove temp folders: %v\n", err)
+				}
+			}()
 
 			// Scope defaults to global unless --project is explicitly specified.
 			isGlobal := true

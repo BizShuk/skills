@@ -51,7 +51,7 @@ func (f *httpFetcher) downloadAndExtract(ctx context.Context, archiveURL string,
 	}
 	defer resp.Body.Close()
 
-	tmpDir, err := os.MkdirTemp("", "skills-fetch-*")
+	tmpDir, err := newTempDir()
 	if err != nil {
 		return "", gohttp.Retryable(err)
 	}

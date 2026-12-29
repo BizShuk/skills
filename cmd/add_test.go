@@ -11,6 +11,7 @@ import (
 )
 
 func TestAddCmdFlags(t *testing.T) {
+	t.Setenv("TMPDIR", t.TempDir())
 	cmd := addCmd()
 
 	globalFlag := cmd.Flags().Lookup("global")

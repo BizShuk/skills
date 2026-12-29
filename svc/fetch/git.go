@@ -77,7 +77,7 @@ func materializeGit(ctx context.Context, s ParsedSource) (string, error) {
 		return "", fmt.Errorf("fetch: git is required to clone %s but was not found in PATH", s.URL)
 	}
 
-	tmpDir, err := os.MkdirTemp("", "skills-fetch-*")
+	tmpDir, err := newTempDir()
 	if err != nil {
 		return "", err
 	}

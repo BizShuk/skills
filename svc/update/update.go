@@ -24,8 +24,14 @@ var dimSkillStyle = lipgloss.NewStyle().Faint(true).Foreground(lipgloss.Color("2
 // subagents the source no longer offers are dropped from the records only;
 // their copies on disk are left untouched, since install dirs such as
 // .agents/skills are shared with skills installed by other means. Each
-// result is printed immediately so the user sees progress per-project.
+// result is printed immediately so the user sees progress per-project. All
+// fetch tempdirs are removed before returning, on success or failure.
 func Run(args []string) error {
+	defer func() {
+		if err := fetch.Cleanup(); err != nil {
+			fmt.Fprintf(os.Stderr, "warning: cannot remove temp folders: %v\n", err)
+		}
+	}()
 	f, err := Load()
 	if err != nil {
 		return fmt.Errorf("update: load installs: %w", err)

@@ -53,7 +53,7 @@ func (f *httpFetcher) fetchSkillDoc(ctx context.Context, rawURL, name string) (s
 		return "", fmt.Errorf("unable to fetch %s: %w", rawURL, err)
 	}
 
-	tmpDir, err := os.MkdirTemp("", "skills-fetch-*")
+	tmpDir, err := newTempDir()
 	if err != nil {
 		return "", err
 	}
