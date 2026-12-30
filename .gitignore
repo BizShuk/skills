@@ -18,6 +18,7 @@ logs
 # dotenv environment variable files
 .env
 .env.*
+!.env.example
 
 # caches
 .cache
